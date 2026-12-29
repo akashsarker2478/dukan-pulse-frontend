@@ -49,8 +49,8 @@ This project is currently under development. Features, architecture, and documen
 - [x] Global styling and brand theme
 - [x] Font configuration
 - [x] Initial frontend folder architecture
-- [ ] Global Bengali and English language system
-- [ ] Public landing page
+- [x] Global Bengali and English language system
+- [x] Public landing page
 - [ ] Authentication and onboarding
 - [ ] Merchant and Staff dashboards
 - [ ] POS and sales management

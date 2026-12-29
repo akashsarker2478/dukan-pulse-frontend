@@ -1,4 +1,3 @@
-
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 
@@ -9,6 +8,7 @@ import {
 } from "next/font/google";
 
 import "./globals.css";
+import ThemeProvider from "@/providers/theme-provider";
 
 // English Font
 const inter = Inter({
@@ -49,10 +49,13 @@ export default function RootLayout({
   return (
     <html
       lang="en"
+      suppressHydrationWarning
       className={`${inter.variable} ${hindSiliguri.variable} ${geistMono.variable}`}
     >
       <body className="min-h-screen flex flex-col font-sans">
-        {children}
+        <ThemeProvider>
+          {children}
+        </ThemeProvider>
       </body>
     </html>
   );
