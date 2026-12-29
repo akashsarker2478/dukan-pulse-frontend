@@ -1,36 +1,105 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# DokanPulse
 
-## Getting Started
+**Smart POS, Real Profit & Due Tracking for Local Businesses.**
 
-First, run the development server:
+DokanPulse is a multi-tenant Retail Management SaaS designed to help small and medium-sized businesses in Bangladesh manage their daily operations more efficiently.
+
+The platform aims to simplify sales, inventory, and customer due (credit) management through a centralized system.
+
+> 🚧 **Project Status: In Active Development**
+
+This project is currently under development. Features, architecture, and documentation will be updated as development progresses.
+
+## 🎯 Project Goals
+
+- Simplify daily retail sales and POS operations.
+- Manage products, categories, and inventory.
+- Track customer dues and payment history.
+- Provide useful business analytics and sales insights.
+- Support multiple stores and role-based access.
+- Provide a bilingual interface (Bengali and English).
+
+## 🛠️ Technology Stack
+
+### Frontend
+- Next.js (App Router)
+- TypeScript
+- Tailwind CSS
+- shadcn/ui
+- Zustand
+- React Query
+
+### Backend
+- Node.js
+- Express.js
+- TypeScript
+- PostgreSQL
+- Prisma ORM
+- JWT Authentication
+
+## 👥 Planned User Roles
+
+- **Super Admin:** Platform-level merchant and store approval management.
+- **Merchant:** Store management, staff management, sales, inventory, and business analytics.
+- **Staff:** Access to assigned store operations according to permissions.
+
+## 📌 Development Progress
+
+- [x] Initial project setup
+- [x] Global styling and brand theme
+- [x] Font configuration
+- [x] Initial frontend folder architecture
+- [ ] Global Bengali and English language system
+- [ ] Public landing page
+- [ ] Authentication and onboarding
+- [ ] Merchant and Staff dashboards
+- [ ] POS and sales management
+- [ ] Inventory management
+- [ ] Due management
+- [ ] Admin panel
+- [ ] Testing and deployment
+
+## 🚀 Getting Started
+
+Clone the repository:
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+git clone YOUR_FRONTEND_REPOSITORY_URL
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Navigate to the project directory:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+cd dokanpulse-frontend
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Install dependencies:
 
-## Learn More
+```bash
+pnpm install
+```
 
-To learn more about Next.js, take a look at the following resources:
+Start the development server:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```bash
+pnpm dev
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-## Deploy on Vercel
+## 🌏 Target Audience
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Small and medium-sized retail businesses in Bangladesh, including:
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Grocery stores
+- Pharmacies
+- Electronics shops
+- Cosmetics stores
+- Clothing stores
+- Hardware shops
+
+---
+
+**DokanPulse — Making Retail Management Smarter.**
+
+*Built as a portfolio project with a focus on real-world business problems, scalable architecture, and practical software development.*
