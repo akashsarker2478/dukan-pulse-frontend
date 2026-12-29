@@ -64,7 +64,7 @@ This project is currently under development. Features, architecture, and documen
 Clone the repository:
 
 ```bash
-git clone YOUR_FRONTEND_REPOSITORY_URL
+git clone https://github.com/akashsarker2478/dukan-pulse-frontend.git
 ```
 
 Navigate to the project directory:
