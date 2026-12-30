@@ -326,47 +326,101 @@ export const translations = {
       contactButton: "যোগাযোগ করুন",
     },
 
-finalCTASection: {
-  badge: "আপনার ব্যবসার নতুন যাত্রা",
-  title: "আপনার ব্যবসাকে আরও গোছানো করতে প্রস্তুত?",
-  highlight: "আজই শুরু হোক স্মার্ট ব্যবসা পরিচালনা।",
-  description:
-    "বিক্রি, পণ্যের স্টক এবং গ্রাহকের বাকি হিসাব—সবকিছু পরিচালনা করুন একটি সহজ ও নির্ভরযোগ্য প্ল্যাটফর্ম থেকে।",
+    finalCTASection: {
+      badge: "আপনার ব্যবসার নতুন যাত্রা",
+      title: "আপনার ব্যবসাকে আরও গোছানো করতে প্রস্তুত?",
+      highlight: "আজই শুরু হোক স্মার্ট ব্যবসা পরিচালনা।",
+      description:
+        "বিক্রি, পণ্যের স্টক এবং গ্রাহকের বাকি হিসাব—সবকিছু পরিচালনা করুন একটি সহজ ও নির্ভরযোগ্য প্ল্যাটফর্ম থেকে।",
 
-  button: "এখনই অ্যাকাউন্ট তৈরি করুন",
-  buttonNote: "নিবন্ধন করুন এবং আপনার দোকানের জন্য আবেদন করুন",
-  approvalNote:
-    "নিবন্ধনের পর Super Admin-এর অনুমোদন পেলে দোকান পরিচালনা শুরু করতে পারবেন।",
+      button: "এখনই অ্যাকাউন্ট তৈরি করুন",
+      buttonNote: "নিবন্ধন করুন এবং আপনার দোকানের জন্য আবেদন করুন",
+      approvalNote:
+        "নিবন্ধনের পর Super Admin-এর অনুমোদন পেলে দোকান পরিচালনা শুরু করতে পারবেন।",
 
-  benefits: {
-    pos: "স্মার্ট POS",
-    inventory: "স্টক ব্যবস্থাপনা",
-    due: "বাকি ব্যবস্থাপনা",
-  },
-},
+      benefits: {
+        pos: "স্মার্ট POS",
+        inventory: "স্টক ব্যবস্থাপনা",
+        due: "বাকি ব্যবস্থাপনা",
+      },
+    },
 
-footerSection: {
-  description:
-    "ছোট ও মাঝারি ব্যবসার জন্য সহজ ডিজিটাল ব্যবস্থাপনা। বিক্রি, ইনভেন্টরি এবং গ্রাহকের বাকি হিসাব রাখুন একই প্ল্যাটফর্মে।",
+    footerSection: {
+      description:
+        "ছোট ও মাঝারি ব্যবসার জন্য সহজ ডিজিটাল ব্যবস্থাপনা। বিক্রি, ইনভেন্টরি এবং গ্রাহকের বাকি হিসাব রাখুন একই প্ল্যাটফর্মে।",
 
-  exploreTitle: "এক্সপ্লোর করুন",
-  accountTitle: "অ্যাকাউন্ট",
+      exploreTitle: "এক্সপ্লোর করুন",
+      accountTitle: "অ্যাকাউন্ট",
 
-  links: {
-    features: "ফিচারসমূহ",
-    about: "আমাদের সম্পর্কে",
-    dueBook: "বাকির খাতা",
-    roles: "মালিক ও কর্মী",
-    faq: "সাধারণ জিজ্ঞাসা",
-    demo: "ডেমো অ্যাকাউন্টে প্রবেশ করুন",
-    login: "লগইন",
-    register: "অ্যাকাউন্ট তৈরি করুন",
-  },
+      links: {
+        features: "ফিচারসমূহ",
+        about: "আমাদের সম্পর্কে",
+        dueBook: "বাকির খাতা",
+        roles: "মালিক ও কর্মী",
+        faq: "সাধারণ জিজ্ঞাসা",
+        demo: "ডেমো অ্যাকাউন্টে প্রবেশ করুন",
+        login: "লগইন",
+        register: "অ্যাকাউন্ট তৈরি করুন",
+      },
 
-  bottomNote: "আপনার ব্যবসা, এখন আরও স্মার্ট।",
-  copyright: "সর্বস্বত্ব সংরক্ষিত।",
-},
-
+      bottomNote: "আপনার ব্যবসা, এখন আরও স্মার্ট।",
+      copyright: "সর্বস্বত্ব সংরক্ষিত।",
+    },
+    auth: {
+      register: {
+        title: "আপনার অ্যাকাউন্ট তৈরি করুন",
+        description: "আপনার দোকান পরিচালনা শুরু করতে প্রয়োজনীয় তথ্য দিন",
+        name: "আপনার নাম",
+        email: "ইমেইল ঠিকানা",
+        password: "পাসওয়ার্ড",
+        phone: "মোবাইল নম্বর",
+        storeName: "দোকানের নাম",
+        submit: "অ্যাকাউন্ট তৈরি করুন",
+        submitting: "অ্যাকাউন্ট তৈরি হচ্ছে...",
+        success:
+          "আপনার অ্যাকাউন্ট তৈরি হয়েছে। Admin Approval-এর জন্য অপেক্ষা করুন।",
+      },
+      validation: {
+        nameMin: "নাম কমপক্ষে ২ অক্ষরের হতে হবে",
+        emailInvalid: "সঠিক ইমেইল ঠিকানা দিন",
+        passwordMin: "পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের হতে হবে",
+        phoneInvalid: "সঠিক বাংলাদেশি মোবাইল নম্বর দিন",
+        storeNameMin: "দোকানের নাম কমপক্ষে ২ অক্ষরের হতে হবে",
+      },
+      errors: {
+        emailExists: "এই ইমেইল দিয়ে ইতিমধ্যে অ্যাকাউন্ট রয়েছে",
+        generic: "কিছু একটা সমস্যা হয়েছে। আবার চেষ্টা করুন।",
+      },
+      brand: {
+        headline: "আপনার ব্যবসা, এখন আরও স্মার্ট।",
+        description: "বিক্রি, স্টক ও বাকি হিসাব রাখুন একই প্ল্যাটফর্মে।",
+        features: {
+          pos: "স্মার্ট পয়েন্ট অব সেল",
+          inventory: "সহজ ইনভেন্টরি ম্যানেজমেন্ট",
+          due: "বাকি হিসাব ব্যবস্থাপনা",
+        },
+      },
+      loginPrompt: "আগে থেকেই অ্যাকাউন্ট আছে?",
+      signIn: "সাইন ইন করুন",
+      pendingApproval: {
+        badge: "অনুমোদনের অপেক্ষায়",
+        title: "আপনার অ্যাকাউন্ট অনুমোদনের অপেক্ষায়!",
+        description:
+          "আপনার রেজিস্ট্রেশন সফলভাবে সম্পন্ন হয়েছে। এখন Admin আপনার অ্যাকাউন্ট পর্যালোচনা করছেন। অনুমোদন না পাওয়া পর্যন্ত Dashboard ব্যবহার করতে পারবেন না।",
+        statusTitle: "আপনার অ্যাকাউন্টের অবস্থা",
+        registration: "অ্যাকাউন্ট রেজিস্ট্রেশন",
+        completed: "সম্পন্ন",
+        adminApproval: "Admin Approval",
+        pending: "অপেক্ষমাণ",
+        dashboardAccess: "Dashboard Access",
+        locked: "লক করা",
+        nextTitle: "এরপর কী হবে?",
+        nextDescription:
+          "Admin আপনার অ্যাকাউন্ট অনুমোদন করলে আপনি Merchant Dashboard ব্যবহার করতে পারবেন।",
+        home: "হোমপেজে ফিরে যান",
+        footer: "DokanPulse বেছে নেওয়ার জন্য ধন্যবাদ।",
+      },
+    },
   },
 
   en: {
@@ -694,47 +748,102 @@ footerSection: {
       contactButton: "Contact Us",
     },
 
-finalCTASection: {
-  badge: "A New Journey for Your Business",
-  title: "Ready to Organize Your Business Better?",
-  highlight: "Start managing your business smarter today.",
-  description:
-    "Manage sales, product inventory, and customer dues from one simple and reliable platform.",
+    finalCTASection: {
+      badge: "A New Journey for Your Business",
+      title: "Ready to Organize Your Business Better?",
+      highlight: "Start managing your business smarter today.",
+      description:
+        "Manage sales, product inventory, and customer dues from one simple and reliable platform.",
 
-  button: "Create Your Account",
-  buttonNote: "Register and apply for your store",
-  approvalNote:
-    "After registration, you can start managing your store once your account is approved by the Super Admin.",
+      button: "Create Your Account",
+      buttonNote: "Register and apply for your store",
+      approvalNote:
+        "After registration, you can start managing your store once your account is approved by the Super Admin.",
 
-  benefits: {
-    pos: "Smart POS",
-    inventory: "Inventory Management",
-    due: "Due Management",
-  },
-},
+      benefits: {
+        pos: "Smart POS",
+        inventory: "Inventory Management",
+        due: "Due Management",
+      },
+    },
 
-footerSection: {
-  description:
-    "Simple digital management for small and medium-sized businesses. Manage sales, inventory, and customer dues from one platform.",
+    footerSection: {
+      description:
+        "Simple digital management for small and medium-sized businesses. Manage sales, inventory, and customer dues from one platform.",
 
-  exploreTitle: "Explore",
-  accountTitle: "Account",
+      exploreTitle: "Explore",
+      accountTitle: "Account",
 
-  links: {
-    features: "Features",
-    about: "About Us",
-    dueBook: "Due Book",
-    roles: "Owner & Staff",
-    faq: "FAQs",
-    demo: "Explore Demo Accounts",
-    login: "Login",
-    register: "Create Account",
-  },
+      links: {
+        features: "Features",
+        about: "About Us",
+        dueBook: "Due Book",
+        roles: "Owner & Staff",
+        faq: "FAQs",
+        demo: "Explore Demo Accounts",
+        login: "Login",
+        register: "Create Account",
+      },
 
-  bottomNote: "Your Business, Now Smarter.",
-  copyright: "All rights reserved.",
-},
+      bottomNote: "Your Business, Now Smarter.",
+      copyright: "All rights reserved.",
+    },
+    auth: {
+      register: {
+        title: "Create Your Account",
+        description: "Enter the required information to get started",
+        name: "Your Name",
+        email: "Email Address",
+        password: "Password",
+        phone: "Mobile Number",
+        storeName: "Store Name",
+        submit: "Create Account",
+        submitting: "Creating Account...",
+        success:
+          "Your account has been created. Please wait for admin approval.",
+      },
+      validation: {
+        nameMin: "Name must be at least 2 characters",
+        emailInvalid: "Please enter a valid email address",
+        passwordMin: "Password must be at least 6 characters",
+        phoneInvalid: "Please enter a valid Bangladesh mobile number",
+        storeNameMin: "Store name must be at least 2 characters",
+      },
+      errors: {
+        emailExists: "An account with this email already exists",
+        generic: "Something went wrong. Please try again.",
+      },
+      brand: {
+        headline: "Your Business, Now Smarter.",
+        description: "Manage sales, stock, and dues from one platform.",
+        features: {
+          pos: "Smart Point of Sale",
+          inventory: "Easy Inventory Management",
+          due: "Due Management",
+        },
+      },
+      loginPrompt: "Already have an account?",
+      signIn: "Sign In",
 
+      pendingApproval: {
+        badge: "Pending Approval",
+        title: "Your Account Is Awaiting Approval!",
+        description:
+          "Your registration has been completed successfully. Our Admin is reviewing your account. You will be able to access your dashboard after approval.",
+        statusTitle: "Your Account Status",
+        registration: "Account Registration",
+        completed: "Completed",
+        adminApproval: "Admin Approval",
+        pending: "Pending",
+        dashboardAccess: "Dashboard Access",
+        locked: "Locked",
+        nextTitle: "What Happens Next?",
+        nextDescription:
+          "Once the Admin approves your account, you will be able to access your Merchant Dashboard.",
+        home: "Back to Homepage",
+        footer: "Thank you for choosing DokanPulse.",
+      },
+    },
   },
 };
 

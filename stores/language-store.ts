@@ -1,5 +1,6 @@
 
 import { create } from "zustand";
+import { persist } from "zustand/middleware";
 
 type Language = "bn" | "en";
 
@@ -8,8 +9,15 @@ type LanguageStore = {
   setLanguage: (language: Language) => void;
 };
 
-export const useLanguageStore = create<LanguageStore>((set) => ({
-  language: "bn",
+export const useLanguageStore = create<LanguageStore>()(
+  persist(
+    (set) => ({
+      language: "bn",
 
-  setLanguage: (language) => set({ language }),
-})); 
+      setLanguage: (language) => set({ language }),
+    }),
+    {
+      name: "dokanpulse-language",
+    },
+  ),
+);
