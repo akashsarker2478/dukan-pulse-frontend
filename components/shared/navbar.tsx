@@ -22,7 +22,8 @@ export default function Navbar() {
   const navLinks = [
     { label: t.features, href: "/#features" },
     { label: t.about, href: "/#about" },
-    { label: t.contact, href: "/#contact" },
+    { label: t.dueBook, href: "/#dueBook" },
+    { label: t.roles, href: "/#roles" },
   ];
 
   const closeMenu = () => setIsMenuOpen(false);

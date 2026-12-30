@@ -1,10 +1,10 @@
-
 export const translations = {
   bn: {
     features: "ফিচারসমূহ",
     pricing: "মূল্য",
     about: "আমাদের সম্পর্কে",
-    contact: "যোগাযোগ",
+    dueBook: "বাকির খাতা",
+    roles: "মালিক ও কর্মী",
     login: "লগইন",
     getStarted: "শুরু করুন",
 
@@ -14,7 +14,7 @@ export const translations = {
       description:
         "আপনার দোকানের POS, Inventory এবং বাকি ব্যবস্থাপনা করুন একটি প্ল্যাটফর্ম থেকেই।",
       primaryButton: "শুরু করুন",
-      demoButton: "Live Demo দেখুন",
+      demoButton: "ডেমো অ্যাকাউন্টে প্রবেশ করুন",
       dashboardTitle: "আপনার ব্যবসার চিত্র",
       dashboardLabel: "ডেমো প্রিভিউ",
 
@@ -120,13 +120,261 @@ export const translations = {
         },
       },
     },
+    dueBookSection: {
+      badge: "সহজ বাকি ব্যবস্থাপনা",
+      title: "বাকির হিসাব থাকুক",
+      subtitle: "সবসময় আপনার হাতের মুঠোয়।",
+      description:
+        "কোন গ্রাহকের কাছে কত টাকা বাকি, কবে পরিশোধ করার কথা এবং কত টাকা আদায় হয়েছে—সব হিসাব রাখুন এক জায়গায়।",
+
+      billTitle: "কাস্টমারের বিল",
+      customerName: "রহিম সাহেব",
+      billNumber: "বিল নম্বর",
+      dueDate: "শোধের তারিখ",
+      date: "১৫ তারিখ",
+      totalBill: "মোট বিল",
+      initialPayment: "প্রথম পরিশোধ",
+      remainingDue: "বর্তমান বাকি",
+      installment: "পরবর্তী কিস্তি",
+      receipt: "পেমেন্ট রসিদ",
+      paid: "পরিশোধ হয়েছে",
+      exampleTitle: "সহজ একটি উদাহরণ",
+      exampleDescription:
+        "১,০০০ টাকার সওদায় ৩০০ টাকা দেওয়ার পর বাকি থাকল ৭০০ টাকা। পরে আরও ২০০ টাকা দিলে বর্তমান বাকি থাকে ৫০০ টাকা।",
+
+      features: {
+        customer: {
+          title: "গ্রাহকের তথ্য সংরক্ষণ",
+          description:
+            "বিল কাটার সময় গ্রাহকের নাম, ফোন নম্বর ও শোধের তারিখ রাখুন।",
+        },
+        installment: {
+          title: "কিস্তিতে বাকি আদায়",
+          description:
+            "গ্রাহক একাধিকবারে টাকা দিতে পারবেন। প্রতিবার পেমেন্টের রসিদ তৈরি হবে।",
+        },
+        overview: {
+          title: "মোট বাকি এক নজরে",
+          description:
+            "দোকানের মোট বকেয়া টাকা এবং গ্রাহকভিত্তিক হিসাব সহজেই দেখুন।",
+        },
+        reminder: {
+          title: "বাকি পরিশোধের সময়",
+          description:
+            "আগামী দুই দিনের মধ্যে পরিশোধযোগ্য এবং মেয়াদ পেরিয়ে যাওয়া বাকি আলাদা করে দেখুন।",
+        },
+        search: {
+          title: "সহজে খুঁজে বের করুন",
+          description:
+            "গ্রাহকের নাম, ফোন নম্বর অথবা বিল নম্বর দিয়ে বাকি খুঁজুন।",
+        },
+        collection: {
+          title: "মালিক ও কর্মী উভয়ের সুবিধা",
+          description:
+            "মালিক এবং অনুমোদিত কর্মী—দুজনেই গ্রাহকের কাছ থেকে বাকি আদায় করতে পারবেন।",
+        },
+      },
+
+      dueSoon: "২ দিনের মধ্যে",
+      overdue: "সময় পেরিয়ে গেছে",
+      searchPlaceholder: "নাম, ফোন বা বিল নম্বর",
+      collectionTitle: "বাকি আদায়ের হিসাব",
+      collectionDescription: "প্রতিবার টাকা আদায়ের রসিদ তৈরি হয়।",
+    },
+
+    rolesSection: {
+      badge: "নিরাপদ Role-Based Access",
+      title: "মালিক ও কর্মী—সবার কাজ আলাদা",
+      description:
+        "দোকানের মালিক সম্পূর্ণ ব্যবসা পরিচালনা করবেন, আর কর্মীরা নির্দিষ্ট অনুমতি অনুযায়ী প্রয়োজনীয় কাজ করবেন।",
+
+      accessTitle: "যেসব সুবিধা ব্যবহার করতে পারবেন",
+
+      owner: {
+        title: "মালিক (Owner)",
+        subtitle: "দোকানের সম্পূর্ণ নিয়ন্ত্রণ",
+        highlight: "ব্যবসার সব গুরুত্বপূর্ণ তথ্য ও সেটিংসের অ্যাক্সেস",
+
+        sales: "আজকের ও মাসের মোট বিক্রির হিসাব",
+        bills: "দোকানের সব বিক্রির বিল দেখা",
+        profit: "নিট লাভ ও ব্যবসার আয়-ব্যয়ের হিসাব দেখা",
+        purchasePrice: "পণ্যের ক্রয়মূল্য দেখা",
+        due: "বাকি দেখা ও আদায় করা",
+        lowStock: "কম স্টকের সতর্কবার্তা দেখা",
+        topProducts: "সেরা ৫টি পণ্য ও ৭ দিনের বিক্রির চার্ট",
+        pos: "POS থেকে বিক্রি ও নতুন পণ্য যোগ করা",
+        staff: "কর্মী যোগ করা ও ব্লক করা",
+        products: "পণ্য মুছে ফেলা ও পরিচালনা করা",
+        multipleStores: "এক অ্যাকাউন্টে একাধিক দোকান পরিচালনা",
+      },
+
+      staff: {
+        title: "কর্মী (Staff)",
+        subtitle: "অনুমতি অনুযায়ী নির্দিষ্ট কাজ",
+        highlight: "শুধু প্রয়োজনীয় তথ্য ও কাজের অ্যাক্সেস",
+
+        sales: "শুধু নিজের আজকের বিক্রির হিসাব",
+        bills: "শুধু নিজের বিক্রির বিল দেখা",
+        profit: "নিট লাভের তথ্য দেখা যাবে না",
+        purchasePrice: "পণ্যের ক্রয়মূল্য দেখা যাবে না",
+        due: "বাকি দেখা ও আদায় করা",
+        lowStock: "কম স্টকের সতর্কবার্তা দেখা",
+        topProducts: "সেরা ৫টি পণ্য ও ৭ দিনের চার্ট দেখা যাবে না",
+        pos: "POS থেকে বিক্রি ও নতুন পণ্য যোগ করা",
+        staff: "কর্মী যোগ বা ব্লক করা যাবে না",
+        products: "পণ্য মুছে ফেলা যাবে না",
+        multipleStores: "একাধিক দোকান পরিচালনা করা যাবে না",
+      },
+
+      note: "মালিক প্রয়োজন অনুযায়ী কর্মীদের অ্যাক্সেস নিয়ন্ত্রণ করতে পারবেন। সংবেদনশীল ব্যবসায়িক তথ্য ও গুরুত্বপূর্ণ ব্যবস্থাপনার নিয়ন্ত্রণ মালিকের কাছেই থাকবে।",
+    },
+
+    faqSection: {
+      badge: "আপনার প্রশ্নের উত্তর",
+      title: "সাধারণ কিছু প্রশ্নের উত্তর",
+      description:
+        "DokanPulse ব্যবহার, দোকান পরিচালনা এবং বিভিন্ন সুবিধা সম্পর্কে আপনার মনে থাকা প্রশ্নগুলোর উত্তর এখানে খুঁজে পাবেন।",
+
+      categories: {
+        all: "সব প্রশ্ন",
+        general: "সাধারণ তথ্য",
+        account: "অ্যাকাউন্ট ও দোকান",
+        management: "বিক্রি ও ব্যবস্থাপনা",
+        due: "বাকি ব্যবস্থাপনা",
+      },
+
+      items: [
+        {
+          category: "general",
+          question: "DokanPulse কী এবং এটি কী কাজে ব্যবহার করা হয়?",
+          answer:
+            "DokanPulse হলো ছোট ও মাঝারি খুচরা ব্যবসার জন্য একটি ডিজিটাল POS, Inventory এবং বাকি ব্যবস্থাপনা প্ল্যাটফর্ম। এর মাধ্যমে দোকানের বিক্রি, পণ্যের স্টক, লাভ এবং গ্রাহকের বাকি হিসাব একটি জায়গা থেকেই পরিচালনা করতে পারবেন।",
+        },
+        {
+          category: "general",
+          question: "কোন ধরনের দোকানে DokanPulse ব্যবহার করা যাবে?",
+          answer:
+            "মুদি দোকান, ফার্মেসি, কসমেটিকস, হার্ডওয়্যার, ইলেকট্রনিকস, কাপড়ের দোকানসহ বিভিন্ন ধরনের খুচরা ব্যবসায় DokanPulse ব্যবহার করা যাবে।",
+        },
+        {
+          category: "account",
+          question: "কীভাবে DokanPulse অ্যাকাউন্ট খুলব?",
+          answer:
+            "ওয়েবসাইট থেকে Register অপশনে গিয়ে প্রয়োজনীয় তথ্য দিয়ে অ্যাকাউন্ট তৈরি করতে পারবেন। নিবন্ধনের পর Super Admin আপনার অ্যাকাউন্ট অনুমোদন করলে দোকান পরিচালনা শুরু করতে পারবেন।",
+        },
+        {
+          category: "account",
+          question: "এক অ্যাকাউন্টে কি একাধিক দোকান পরিচালনা করা যাবে?",
+          answer:
+            "হ্যাঁ। একজন মালিক একটি অ্যাকাউন্ট থেকে একাধিক দোকান পরিচালনা করতে পারবেন। প্রতিটি দোকানের পণ্য, বিক্রি, স্টক এবং বাকি হিসাব আলাদাভাবে সংরক্ষিত থাকবে।",
+        },
+        {
+          category: "account",
+          question:
+            "আমি কি আমার দোকানের কর্মীদের জন্য আলাদা অ্যাকাউন্ট তৈরি করতে পারব?",
+          answer:
+            "হ্যাঁ। দোকানের মালিক নিজের দোকানের জন্য কর্মীদের আলাদা অ্যাকাউন্ট তৈরি করতে পারবেন। প্রতিটি কর্মী নিজের অ্যাকাউন্ট দিয়ে লগইন করে নির্ধারিত কাজ করতে পারবেন।",
+        },
+        {
+          category: "account",
+          question: "কর্মীরা কি দোকানের সব তথ্য দেখতে পারবেন?",
+          answer:
+            "না। কর্মীরা নির্ধারিত Role ও Permission অনুযায়ী তথ্য দেখতে এবং কাজ করতে পারবেন। যেমন, কর্মীরা নিজেদের বিক্রির হিসাব ও বাকি আদায়ের সুবিধা পাবেন, কিন্তু পণ্যের ক্রয়মূল্য এবং নিট লাভের মতো সংবেদনশীল তথ্য দেখতে পারবেন না।",
+        },
+        {
+          category: "management",
+          question: "পণ্য বিক্রি হলে স্টক কি স্বয়ংক্রিয়ভাবে আপডেট হবে?",
+          answer:
+            "হ্যাঁ। POS-এর মাধ্যমে বিক্রি সম্পন্ন হলে সংশ্লিষ্ট পণ্যের স্টক স্বয়ংক্রিয়ভাবে কমে যাবে। এতে দোকানের বর্তমান স্টকের হিসাব রাখা সহজ হবে।",
+        },
+        {
+          category: "management",
+          question: "কোন পণ্যের স্টক কমে গেলে কি জানতে পারব?",
+          answer:
+            "হ্যাঁ। পণ্যের স্টক নির্ধারিত Low Stock সীমার নিচে নেমে গেলে সতর্কবার্তা দেখতে পারবেন। ফলে সময়মতো পণ্য পুনরায় সংগ্রহের ব্যবস্থা নিতে পারবেন।",
+        },
+        {
+          category: "due",
+          question: "গ্রাহকের বাকি হিসাব কীভাবে রাখব?",
+          answer:
+            "বিল তৈরি করার সময় গ্রাহকের নাম, ফোন নম্বর এবং টাকা পরিশোধের নির্ধারিত তারিখ সংরক্ষণ করতে পারবেন। পরে গ্রাহকের বাকি টাকা একাধিক কিস্তিতে আদায় করতে পারবেন এবং প্রতিবার পেমেন্টের জন্য রসিদ তৈরি হবে।",
+        },
+        {
+          category: "due",
+          question: "কোন গ্রাহকের কত টাকা বাকি আছে, তা কি সহজে খুঁজে পাব?",
+          answer:
+            "অবশ্যই। গ্রাহকের নাম, ফোন নম্বর অথবা বিল নম্বর দিয়ে বাকি হিসাব খুঁজে বের করতে পারবেন। পাশাপাশি মোট বাকি, আগামী দুই দিনের মধ্যে পরিশোধযোগ্য বাকি এবং সময় পার হয়ে যাওয়া বাকি আলাদাভাবে দেখতে পারবেন।",
+        },
+        {
+          category: "due",
+          question: "কর্মীরাও কি গ্রাহকের কাছ থেকে বাকি টাকা আদায় করতে পারবেন?",
+          answer:
+            "হ্যাঁ। দোকানের মালিক এবং অনুমোদিত কর্মী উভয়েই গ্রাহকের কাছ থেকে বাকি টাকা আদায় করতে পারবেন। প্রতিবার টাকা আদায়ের তথ্য সংরক্ষিত হবে এবং পেমেন্ট রসিদ তৈরি হবে।",
+        },
+        {
+          category: "general",
+          question:
+            "DokanPulse ব্যবহার করতে কি বিশেষ প্রযুক্তিগত জ্ঞান প্রয়োজন?",
+          answer:
+            "না। DokanPulse-এর POS, পণ্য ব্যবস্থাপনা এবং বাকি ব্যবস্থাপনার সুবিধাগুলো সহজভাবে ব্যবহার করার কথা মাথায় রেখেই তৈরি করা হয়েছে। সাধারণ কম্পিউটার বা স্মার্টফোন ব্যবহার করতে পারলেই প্রয়োজনীয় কাজগুলো শিখে নিতে পারবেন।",
+        },
+      ],
+
+      bottomTitle: "আপনার প্রশ্নের উত্তর খুঁজে পাননি?",
+      bottomDescription:
+        "DokanPulse সম্পর্কে আরও কিছু জানতে চাইলে আমাদের সঙ্গে যোগাযোগ করুন।",
+      contactButton: "যোগাযোগ করুন",
+    },
+
+finalCTASection: {
+  badge: "আপনার ব্যবসার নতুন যাত্রা",
+  title: "আপনার ব্যবসাকে আরও গোছানো করতে প্রস্তুত?",
+  highlight: "আজই শুরু হোক স্মার্ট ব্যবসা পরিচালনা।",
+  description:
+    "বিক্রি, পণ্যের স্টক এবং গ্রাহকের বাকি হিসাব—সবকিছু পরিচালনা করুন একটি সহজ ও নির্ভরযোগ্য প্ল্যাটফর্ম থেকে।",
+
+  button: "এখনই অ্যাকাউন্ট তৈরি করুন",
+  buttonNote: "নিবন্ধন করুন এবং আপনার দোকানের জন্য আবেদন করুন",
+  approvalNote:
+    "নিবন্ধনের পর Super Admin-এর অনুমোদন পেলে দোকান পরিচালনা শুরু করতে পারবেন।",
+
+  benefits: {
+    pos: "স্মার্ট POS",
+    inventory: "স্টক ব্যবস্থাপনা",
+    due: "বাকি ব্যবস্থাপনা",
+  },
+},
+
+footerSection: {
+  description:
+    "ছোট ও মাঝারি ব্যবসার জন্য সহজ ডিজিটাল ব্যবস্থাপনা। বিক্রি, ইনভেন্টরি এবং গ্রাহকের বাকি হিসাব রাখুন একই প্ল্যাটফর্মে।",
+
+  exploreTitle: "এক্সপ্লোর করুন",
+  accountTitle: "অ্যাকাউন্ট",
+
+  links: {
+    features: "ফিচারসমূহ",
+    about: "আমাদের সম্পর্কে",
+    dueBook: "বাকির খাতা",
+    roles: "মালিক ও কর্মী",
+    faq: "সাধারণ জিজ্ঞাসা",
+    demo: "ডেমো অ্যাকাউন্টে প্রবেশ করুন",
+    login: "লগইন",
+    register: "অ্যাকাউন্ট তৈরি করুন",
+  },
+
+  bottomNote: "আপনার ব্যবসা, এখন আরও স্মার্ট।",
+  copyright: "সর্বস্বত্ব সংরক্ষিত।",
+},
+
   },
 
   en: {
     features: "Features",
     pricing: "Pricing",
     about: "About Us",
-    contact: "Contact",
+    dueBook: "Due Management",
+    roles: "Owner & Staff",
     login: "Login",
     getStarted: "Get Started",
 
@@ -136,7 +384,7 @@ export const translations = {
       description:
         "Manage your shop's POS, inventory, and due payments from a single platform.",
       primaryButton: "Get Started",
-      demoButton: "Explore Live Demo",
+      demoButton: "Explore Demo Accounts",
       dashboardTitle: "Your Business Overview",
       dashboardLabel: "Demo Preview",
 
@@ -242,6 +490,251 @@ export const translations = {
         },
       },
     },
+    dueBookSection: {
+      badge: "Simple Due Management",
+      title: "Keep Every Due",
+      subtitle: "Organized in One Place.",
+      description:
+        "Know how much each customer owes, when payment is due, and how much has been collected—all in one place.",
+
+      billTitle: "Customer Bill",
+      customerName: "Mr. Rahim",
+      billNumber: "Bill Number",
+      dueDate: "Due Date",
+      date: "15th",
+      totalBill: "Total Bill",
+      initialPayment: "Initial Payment",
+      remainingDue: "Remaining Due",
+      installment: "Next Installment",
+      receipt: "Payment Receipt",
+      paid: "Payment Received",
+      exampleTitle: "A Simple Example",
+      exampleDescription:
+        "For a ৳1,000 purchase, the customer pays ৳300 and owes ৳700. After another ৳200 payment, the remaining due becomes ৳500.",
+
+      features: {
+        customer: {
+          title: "Save Customer Details",
+          description:
+            "Save the customer's name, phone number, and due date when creating a bill.",
+        },
+        installment: {
+          title: "Collect Payments in Installments",
+          description:
+            "Customers can pay in multiple installments, with a receipt generated for each payment.",
+        },
+        overview: {
+          title: "See Total Outstanding Dues",
+          description:
+            "View the shop's total outstanding dues and customer-wise balances at a glance.",
+        },
+        reminder: {
+          title: "Track Due Dates",
+          description:
+            "View dues due within the next two days separately from overdue payments.",
+        },
+        search: {
+          title: "Find Dues Easily",
+          description:
+            "Search for dues using a customer's name, phone number, or bill number.",
+        },
+        collection: {
+          title: "Accessible to Owners and Staff",
+          description:
+            "Both the owner and authorized staff can collect customer due payments.",
+        },
+      },
+
+      dueSoon: "Due Within 2 Days",
+      overdue: "Overdue",
+      searchPlaceholder: "Name, phone or bill number",
+      collectionTitle: "Due Collection History",
+      collectionDescription: "A receipt is generated for every payment.",
+    },
+
+    rolesSection: {
+      badge: "Secure Role-Based Access",
+      title: "Owner and Staff — Different Responsibilities",
+      description:
+        "The owner manages the entire business, while staff members perform their assigned tasks with limited access.",
+
+      accessTitle: "Available Permissions",
+
+      owner: {
+        title: "Owner",
+        subtitle: "Complete shop management",
+        highlight: "Access to all important business information and settings",
+
+        sales: "View today's and monthly sales",
+        bills: "View all shop sales bills",
+        profit: "View net profit and business earnings",
+        purchasePrice: "View product purchase prices",
+        due: "View and collect customer dues",
+        lowStock: "View low-stock alerts",
+        topProducts: "View top 5 products and 7-day sales chart",
+        pos: "Make sales through POS and add products",
+        staff: "Add and block staff members",
+        products: "Delete and manage products",
+        multipleStores: "Manage multiple stores from one account",
+      },
+
+      staff: {
+        title: "Staff",
+        subtitle: "Specific tasks with limited access",
+        highlight: "Access only to necessary information and tasks",
+
+        sales: "View only their own daily sales",
+        bills: "View only their own sales bills",
+        profit: "Cannot view net profit information",
+        purchasePrice: "Cannot view product purchase prices",
+        due: "View and collect customer dues",
+        lowStock: "View low-stock alerts",
+        topProducts: "Cannot view top 5 products or 7-day chart",
+        pos: "Make sales through POS and add products",
+        staff: "Cannot add or block staff members",
+        products: "Cannot delete products",
+        multipleStores: "Cannot manage multiple stores",
+      },
+
+      note: "The owner can control staff access as needed. Sensitive business information and important management permissions remain under the owner's control.",
+    },
+
+    faqSection: {
+      badge: "Your Questions Answered",
+      title: "Frequently Asked Questions",
+      description:
+        "Find answers to common questions about DokanPulse, managing your store, and using its features.",
+
+      categories: {
+        all: "All Questions",
+        general: "General",
+        account: "Account & Stores",
+        management: "Sales & Management",
+        due: "Due Management",
+      },
+
+      items: [
+        {
+          category: "general",
+          question: "What is DokanPulse and what is it used for?",
+          answer:
+            "DokanPulse is a digital POS, Inventory, and Due Management platform designed for small and medium-sized retail businesses. It helps you manage sales, product stock, profit, and customer dues from one place.",
+        },
+        {
+          category: "general",
+          question: "What types of shops can use DokanPulse?",
+          answer:
+            "DokanPulse can be used by grocery stores, pharmacies, cosmetics shops, hardware stores, electronics shops, clothing stores, and various other retail businesses.",
+        },
+        {
+          category: "account",
+          question: "How can I create a DokanPulse account?",
+          answer:
+            "Visit the website and select Register to create an account using the required information. After registration, your account must be approved by the Super Admin before you can start managing your store.",
+        },
+        {
+          category: "account",
+          question: "Can I manage multiple stores from one account?",
+          answer:
+            "Yes. A store owner can manage multiple stores from a single account. Each store maintains its own separate products, sales, inventory, and due records.",
+        },
+        {
+          category: "account",
+          question: "Can I create separate accounts for my shop employees?",
+          answer:
+            "Yes. The store owner can create separate accounts for employees. Each employee can log in with their own account and perform their assigned tasks.",
+        },
+        {
+          category: "account",
+          question: "Can staff members access all store information?",
+          answer:
+            "No. Staff members can access information and perform tasks according to their assigned roles and permissions. For example, they can view their own sales and collect customer dues, but cannot access sensitive information such as product purchase prices and net profit.",
+        },
+        {
+          category: "management",
+          question: "Does product stock update automatically after a sale?",
+          answer:
+            "Yes. When a sale is completed through the POS, the stock of the corresponding product is automatically reduced. This makes it easier to keep track of current inventory.",
+        },
+        {
+          category: "management",
+          question: "Will I know when a product is running low on stock?",
+          answer:
+            "Yes. You can receive low-stock alerts when a product's stock falls below its defined low-stock threshold. This helps you arrange restocking on time.",
+        },
+        {
+          category: "due",
+          question: "How can I manage customer dues?",
+          answer:
+            "When creating a bill, you can save the customer's name, phone number, and payment due date. Customers can pay their dues in multiple installments, and a receipt is generated for every payment.",
+        },
+        {
+          category: "due",
+          question: "Can I easily find how much a customer owes?",
+          answer:
+            "Absolutely. You can search due records using a customer's name, phone number, or bill number. You can also view total outstanding dues, payments due within the next two days, and overdue payments separately.",
+        },
+        {
+          category: "due",
+          question: "Can staff members also collect customer dues?",
+          answer:
+            "Yes. Both the store owner and authorized staff members can collect customer dues. Each payment is recorded, and a payment receipt is generated.",
+        },
+        {
+          category: "general",
+          question: "Do I need technical knowledge to use DokanPulse?",
+          answer:
+            "No. DokanPulse is designed to make POS, product management, and due management easy to use. Basic knowledge of using a computer or smartphone is enough to learn the essential tasks.",
+        },
+      ],
+
+      bottomTitle: "Still have questions?",
+      bottomDescription:
+        "If you would like to know more about DokanPulse, feel free to contact us.",
+      contactButton: "Contact Us",
+    },
+
+finalCTASection: {
+  badge: "A New Journey for Your Business",
+  title: "Ready to Organize Your Business Better?",
+  highlight: "Start managing your business smarter today.",
+  description:
+    "Manage sales, product inventory, and customer dues from one simple and reliable platform.",
+
+  button: "Create Your Account",
+  buttonNote: "Register and apply for your store",
+  approvalNote:
+    "After registration, you can start managing your store once your account is approved by the Super Admin.",
+
+  benefits: {
+    pos: "Smart POS",
+    inventory: "Inventory Management",
+    due: "Due Management",
+  },
+},
+
+footerSection: {
+  description:
+    "Simple digital management for small and medium-sized businesses. Manage sales, inventory, and customer dues from one platform.",
+
+  exploreTitle: "Explore",
+  accountTitle: "Account",
+
+  links: {
+    features: "Features",
+    about: "About Us",
+    dueBook: "Due Book",
+    roles: "Owner & Staff",
+    faq: "FAQs",
+    demo: "Explore Demo Accounts",
+    login: "Login",
+    register: "Create Account",
+  },
+
+  bottomNote: "Your Business, Now Smarter.",
+  copyright: "All rights reserved.",
+},
+
   },
 };
 
