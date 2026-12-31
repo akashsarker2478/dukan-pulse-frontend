@@ -1,3 +1,4 @@
+
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 
@@ -6,6 +7,8 @@ import {
   Hind_Siliguri,
   Geist_Mono,
 } from "next/font/google";
+
+import { Toaster } from "sonner";
 
 import "./globals.css";
 
@@ -56,7 +59,17 @@ export default function RootLayout({
     >
       <body className="min-h-screen flex flex-col font-sans">
         <ThemeProvider>
-          <AuthProvider>{children}</AuthProvider>
+          <AuthProvider>
+            {children}
+          </AuthProvider>
+
+          <Toaster
+            position="top-right"
+            richColors
+            closeButton
+            duration={3000}
+            theme="system"
+          />
         </ThemeProvider>
       </body>
     </html>
