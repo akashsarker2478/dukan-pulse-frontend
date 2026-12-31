@@ -3,6 +3,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import {
   ArrowRight,
   BookOpenCheck,
@@ -30,6 +31,8 @@ import { useLanguageStore } from "@/stores/language-store";
 import { getTranslation } from "@/dictionaries/translations";
 
 export default function RegisterForm() {
+  const router = useRouter();
+
   const { language } = useLanguageStore();
   const t = getTranslation(language);
 
@@ -75,8 +78,31 @@ export default function RegisterForm() {
         return;
       }
 
+      // Get the registered merchant's ID
+      const userId = result.data?.user?.id;
+
+      if (!userId) {
+        setApiError(t.auth.errors.generic);
+        return;
+      }
+
+      // Keep the user ID for the pending approval page
+      sessionStorage.setItem(
+        "dokanpulse_registration_user_id",
+        userId,
+      );
+
+      // Show registration success message
       setSuccessMessage(t.auth.register.success);
+
+      // Reset the registration form
       form.reset();
+
+      // Wait 2 seconds so the user can see the success message
+      await new Promise((resolve) => setTimeout(resolve, 2000));
+
+      // Navigate to the pending approval page
+      router.push("/pending-approval");
     } catch {
       setApiError(t.auth.errors.generic);
     } finally {
@@ -272,7 +298,9 @@ export default function RegisterForm() {
 
                 <button
                   type="button"
-                  onClick={() => setShowPassword((previous) => !previous)}
+                  onClick={() =>
+                    setShowPassword((previous) => !previous)
+                  }
                   aria-label={
                     showPassword
                       ? language === "bn"
@@ -367,7 +395,9 @@ export default function RegisterForm() {
                       ? "রেজিস্ট্রেশন সফল হয়েছে!"
                       : "Registration Successful!"}
                   </p>
-                  <p className="mt-1 leading-6">{successMessage}</p>
+                  <p className="mt-1 leading-6">
+                    {successMessage}
+                  </p>
                 </div>
               </div>
             )}
