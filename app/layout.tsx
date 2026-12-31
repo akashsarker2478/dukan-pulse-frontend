@@ -8,7 +8,9 @@ import {
 } from "next/font/google";
 
 import "./globals.css";
+
 import ThemeProvider from "@/providers/theme-provider";
+import AuthProvider from "@/providers/auth-provider";
 
 // English Font
 const inter = Inter({
@@ -54,7 +56,7 @@ export default function RootLayout({
     >
       <body className="min-h-screen flex flex-col font-sans">
         <ThemeProvider>
-          {children}
+          <AuthProvider>{children}</AuthProvider>
         </ThemeProvider>
       </body>
     </html>

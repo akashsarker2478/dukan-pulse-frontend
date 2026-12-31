@@ -25,11 +25,18 @@ import {
 } from "@/lib/validations/auth-schema";
 
 import { useLanguageStore } from "@/stores/language-store";
+import { useAuthStore } from "@/stores/auth-store";
 import { getTranslation } from "@/dictionaries/translations";
+import type { AuthApiResponse } from "@/types/auth";
 
 export default function LoginForm() {
   const { language } = useLanguageStore();
   const t = getTranslation(language);
+
+  const setUser = useAuthStore((state) => state.setUser);
+  const setSelectedStore = useAuthStore(
+    (state) => state.setSelectedStore,
+  );
 
   const [showPassword, setShowPassword] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
@@ -50,6 +57,7 @@ export default function LoginForm() {
       setApiError("");
       setSuccessMessage("");
 
+      // Step 1: Login API
       const response = await fetch("/api/auth/login", {
         method: "POST",
         headers: {
@@ -69,6 +77,50 @@ export default function LoginForm() {
         );
 
         return;
+      }
+
+      // Step 2: Get complete user information
+      const profileResponse = await fetch("/api/auth/me", {
+        method: "GET",
+        credentials: "include",
+        cache: "no-store",
+      });
+
+      const profileResult: AuthApiResponse =
+        await profileResponse.json();
+
+      if (!profileResponse.ok || !profileResult.success) {
+        setApiError(
+          language === "bn"
+            ? "ইউজারের তথ্য পাওয়া যায়নি। আবার চেষ্টা করুন।"
+            : "Unable to retrieve user information. Please try again.",
+        );
+
+        return;
+      }
+
+      const user = profileResult.data;
+
+      // Step 3: Update Auth Store
+      setUser(user);
+
+      // Step 4: Select the first active merchant store
+      if (user.role === "MERCHANT") {
+        const selectedStore =
+          user.ownedStores?.find(
+            (store) => store.status === "ACTIVE",
+          ) ??
+          user.ownedStores?.[0] ??
+          null;
+
+        if (selectedStore) {
+          setSelectedStore(selectedStore);
+        }
+      }
+
+      // Staff's assigned store
+      if (user.role === "STAFF" && user.store) {
+        setSelectedStore(user.store);
       }
 
       setSuccessMessage(
