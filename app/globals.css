@@ -274,3 +274,27 @@
     color: #14213D;
   }
 }
+/* =====================================
+   DASHBOARD FORM COMPONENTS
+===================================== */
+
+@layer components {
+  .form-input {
+    @apply w-full rounded-lg border border-input bg-background px-3 py-2.5 text-sm text-foreground outline-none transition-all duration-200;
+    @apply placeholder:text-muted-foreground;
+    @apply focus:border-primary focus:ring-2 focus:ring-primary/20;
+    @apply disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .form-input:disabled {
+    @apply bg-muted;
+  }
+
+  select.form-input {
+    @apply cursor-pointer;
+  }
+
+  textarea.form-input {
+    @apply min-h-20 resize-y;
+  }
+}

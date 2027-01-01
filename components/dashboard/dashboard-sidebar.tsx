@@ -1,4 +1,3 @@
-
 "use client";
 
 import Image from "next/image";
@@ -34,10 +33,7 @@ export default function DashboardSidebar() {
     <aside className="sticky top-0 flex h-screen w-[260px] shrink-0 flex-col border-r border-border bg-card">
       {/* Brand */}
       <div className="flex h-[76px] items-center border-b border-border px-6">
-        <Link
-          href={dashboardHome}
-          className="group flex items-center gap-3"
-        >
+        <Link href="/" className="group flex items-center gap-3">
           <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br from-[#087F5B]/10 to-[#293F91]/10 transition-transform group-hover:scale-105">
             <Image
               src="/logos/DokanPulseLogo.png"
@@ -84,9 +80,7 @@ export default function DashboardSidebar() {
             >
               <Icon
                 className={`h-[19px] w-[19px] shrink-0 transition-transform duration-200 ${
-                  isActive
-                    ? "text-white"
-                    : "group-hover:scale-110"
+                  isActive ? "text-white" : "group-hover:scale-110"
                 }`}
                 strokeWidth={1.8}
               />
@@ -109,9 +103,7 @@ export default function DashboardSidebar() {
       {/* Footer */}
       <div className="border-t border-border p-5">
         <div className="rounded-xl bg-gradient-to-br from-[#087F5B]/5 to-[#293F91]/5 p-3">
-          <p className="text-xs font-semibold text-foreground">
-            DokanPulse
-          </p>
+          <p className="text-xs font-semibold text-foreground">DokanPulse</p>
 
           <p className="mt-1 text-[11px] text-muted-foreground">
             Smart Retail Management
