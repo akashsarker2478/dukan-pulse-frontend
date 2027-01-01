@@ -60,6 +60,7 @@ export interface UpdateProductPayload {
   sku?: string;
   buyPrice?: number;
   sellPrice?: number;
+  stock?: number;
   lowStockThreshold?: number;
   categoryId?: string;
   isActive?: boolean;

@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
@@ -10,6 +11,8 @@ import {
   AlertTriangle,
   RefreshCw,
   X,
+  Pencil,
+  Trash2,
 } from "lucide-react";
 import { toast } from "sonner";
 
@@ -17,13 +20,21 @@ import { useAuthStore } from "@/stores/auth-store";
 import { useLanguageStore } from "@/stores/language-store";
 import { getTranslation } from "@/dictionaries/translations";
 
-import { getProducts, createProduct } from "@/lib/api/product-api";
+import {
+  getProducts,
+  createProduct,
+  updateProduct,
+  deleteProduct,
+} from "@/lib/api/product-api";
+
 import { getCategories, createCategory } from "@/lib/api/category-api";
 
 import type {
   Product,
   CreateProductPayload,
+  UpdateProductPayload,
 } from "@/types/product";
+
 import type { Category } from "@/types/category";
 
 export default function ProductManagement() {
@@ -39,10 +50,17 @@ export default function ProductManagement() {
   const [products, setProducts] = useState<Product[]>([]);
   const [categories, setCategories] = useState<Category[]>([]);
 
-  const [isLoading, setIsLoading] = useState(true);
   const [apiError, setApiError] = useState("");
-
   const [refreshKey, setRefreshKey] = useState(0);
+
+  const [loadedStoreId, setLoadedStoreId] = useState<string | null>(null);
+  const [loadedRefreshKey, setLoadedRefreshKey] = useState<number | null>(
+    null,
+  );
+
+  const isLoading =
+    Boolean(storeId) &&
+    (loadedStoreId !== storeId || loadedRefreshKey !== refreshKey);
 
   const [searchTerm, setSearchTerm] = useState("");
 
@@ -50,9 +68,12 @@ export default function ProductManagement() {
   const [isCategoryDialogOpen, setIsCategoryDialogOpen] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
 
+  const [editingProduct, setEditingProduct] = useState<Product | null>(null);
+  const [deletingProduct, setDeletingProduct] = useState<Product | null>(null);
+
   const [categoryName, setCategoryName] = useState("");
 
-  const [formData, setFormData] = useState({
+  const initialFormData = {
     name: "",
     description: "",
     sku: "",
@@ -61,21 +82,17 @@ export default function ProductManagement() {
     stock: "0",
     lowStockThreshold: "5",
     categoryId: "",
-  });
+    isActive: true,
+  };
+
+  const [formData, setFormData] = useState(initialFormData);
 
   // Load products and categories
   useEffect(() => {
     let cancelled = false;
 
     const loadData = async () => {
-      if (!storeId) {
-        if (!cancelled) {
-          setProducts([]);
-          setCategories([]);
-          setIsLoading(false);
-        }
-        return;
-      }
+      if (!storeId) return;
 
       try {
         const [productResult, categoryResult] = await Promise.all([
@@ -96,7 +113,8 @@ export default function ProductManagement() {
         );
       } finally {
         if (!cancelled) {
-          setIsLoading(false);
+          setLoadedStoreId(storeId);
+          setLoadedRefreshKey(refreshKey);
         }
       }
     };
@@ -108,7 +126,7 @@ export default function ProductManagement() {
     };
   }, [storeId, refreshKey, t.loadError]);
 
-  // Search
+  // Search products
   const filteredProducts = useMemo(() => {
     const search = searchTerm.trim().toLowerCase();
 
@@ -130,10 +148,10 @@ export default function ProductManagement() {
     (product) => product.stock <= product.lowStockThreshold,
   ).length;
 
-  // Product form input
+  // Form input handler
   const handleProductInputChange = (
-    field: keyof typeof formData,
-    value: string,
+    field: keyof typeof initialFormData,
+    value: string | boolean,
   ) => {
     setFormData((previous) => ({
       ...previous,
@@ -141,18 +159,16 @@ export default function ProductManagement() {
     }));
   };
 
-  // Reset product form
+  // Reset form
   const resetProductForm = () => {
-    setFormData({
-      name: "",
-      description: "",
-      sku: "",
-      buyPrice: "",
-      sellPrice: "",
-      stock: "0",
-      lowStockThreshold: "5",
-      categoryId: "",
-    });
+    setFormData({ ...initialFormData });
+    setEditingProduct(null);
+  };
+
+  // Refresh product list
+  const refreshProducts = () => {
+    setApiError("");
+    setRefreshKey((previous) => previous + 1);
   };
 
   // Create category
@@ -173,10 +189,7 @@ export default function ProductManagement() {
         name: categoryName.trim(),
       });
 
-      setCategories((previous) => [
-        result.data,
-        ...previous,
-      ]);
+      setCategories((previous) => [result.data, ...previous]);
 
       setFormData((previous) => ({
         ...previous,
@@ -255,16 +268,138 @@ export default function ProductManagement() {
 
       setIsProductDialogOpen(false);
       resetProductForm();
-
-      // Reload data
-      setIsLoading(true);
-      setApiError("");
-      setRefreshKey((previous) => previous + 1);
+      refreshProducts();
     } catch (error) {
       toast.error(
         error instanceof Error
           ? error.message
           : t.messages.createProductError,
+      );
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
+
+  // Open edit dialog
+  const handleOpenEdit = (product: Product) => {
+    setEditingProduct(product);
+
+    setFormData({
+      name: product.name,
+      description: product.description ?? "",
+      sku: product.sku,
+      buyPrice: isMerchant ? String(product.buyPrice ?? "") : "",
+      sellPrice: String(product.sellPrice),
+      stock: String(product.stock),
+      lowStockThreshold: String(product.lowStockThreshold),
+      categoryId: product.categoryId,
+      isActive: product.isActive,
+    });
+
+    setIsProductDialogOpen(true);
+  };
+
+  // Update product
+  const handleUpdateProduct = async (
+    event: FormEvent<HTMLFormElement>,
+  ) => {
+    event.preventDefault();
+
+    if (!storeId || !editingProduct) return;
+
+    if (
+      !formData.name.trim() ||
+      !formData.sku.trim() ||
+      !formData.sellPrice ||
+      !formData.categoryId
+    ) {
+      toast.error(t.messages.requiredFields);
+      return;
+    }
+
+    const sellPrice = Number(formData.sellPrice);
+    const stock = Number(formData.stock);
+    const lowStockThreshold = Number(formData.lowStockThreshold);
+
+    if (
+      !Number.isFinite(sellPrice) ||
+      sellPrice < 0 ||
+      !Number.isInteger(stock) ||
+      stock < 0 ||
+      !Number.isInteger(lowStockThreshold) ||
+      lowStockThreshold < 0
+    ) {
+      toast.error(t.messages.requiredFields);
+      return;
+    }
+
+    const payload: UpdateProductPayload = {
+      name: formData.name.trim(),
+      description: formData.description.trim() || undefined,
+      sku: formData.sku.trim(),
+      sellPrice,
+      stock,
+      lowStockThreshold,
+      categoryId: formData.categoryId,
+    };
+
+    // Only Merchant can update Buy Price and active status
+    if (isMerchant) {
+      if (!formData.buyPrice) {
+        toast.error(t.messages.requiredFields);
+        return;
+      }
+
+      const buyPrice = Number(formData.buyPrice);
+
+      if (!Number.isFinite(buyPrice) || buyPrice < 0) {
+        toast.error(t.messages.requiredFields);
+        return;
+      }
+
+      payload.buyPrice = buyPrice;
+      payload.isActive = formData.isActive;
+    }
+
+    try {
+      setIsSubmitting(true);
+
+      await updateProduct(storeId, editingProduct.id, payload);
+
+      toast.success(t.productUpdated);
+
+      setIsProductDialogOpen(false);
+      resetProductForm();
+      refreshProducts();
+    } catch (error) {
+      toast.error(
+        error instanceof Error
+          ? error.message
+          : t.updateProductError,
+      );
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
+
+  // Delete product
+  const handleDeleteProduct = async () => {
+    if (!storeId || !deletingProduct || !isMerchant) return;
+
+    try {
+      setIsSubmitting(true);
+
+      await deleteProduct(storeId, deletingProduct.id);
+
+      toast.success(t.productDeleted);
+
+      setDeletingProduct(null);
+      refreshProducts();
+    } catch (error) {
+      toast.error(
+        error instanceof Error
+          ? error.message
+          : t.deleteProductError,
       );
     } finally {
       setIsSubmitting(false);
@@ -306,11 +441,7 @@ export default function ProductManagement() {
 
         <button
           type="button"
-          onClick={() => {
-            setIsLoading(true);
-            setApiError("");
-            setRefreshKey((previous) => previous + 1);
-          }}
+          onClick={refreshProducts}
           className="inline-flex items-center gap-2 rounded-lg bg-primary px-4 py-2 text-sm font-medium text-primary-foreground"
         >
           <RefreshCw className="h-4 w-4" />
@@ -343,7 +474,10 @@ export default function ProductManagement() {
 
           <button
             type="button"
-            onClick={() => setIsProductDialogOpen(true)}
+            onClick={() => {
+              resetProductForm();
+              setIsProductDialogOpen(true);
+            }}
             className="inline-flex items-center justify-center gap-2 rounded-lg bg-primary px-4 py-2.5 text-sm font-medium text-primary-foreground transition hover:opacity-90"
           >
             <Plus className="h-4 w-4" />
@@ -352,7 +486,7 @@ export default function ProductManagement() {
         </div>
       </div>
 
-      {/* Summary cards */}
+      {/* Summary Cards */}
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
         <SummaryCard
           title={t.totalProducts}
@@ -373,7 +507,7 @@ export default function ProductManagement() {
         />
       </div>
 
-      {/* Product list */}
+      {/* Product List */}
       <div className="rounded-xl border border-border bg-card">
         <div className="flex flex-col gap-4 border-b border-border p-4 sm:flex-row sm:items-center sm:justify-between">
           <h2 className="font-semibold">{t.productList}</h2>
@@ -403,15 +537,17 @@ export default function ProductManagement() {
           </div>
         ) : (
           <div className="overflow-x-auto">
-            <table className="w-full min-w-[750px] text-left text-sm">
+            <table className="w-full min-w-[900px] text-left text-sm">
               <thead className="bg-muted/50 text-muted-foreground">
                 <tr>
                   <th className="px-4 py-3 font-medium">
                     {t.table.product}
                   </th>
+
                   <th className="px-4 py-3 font-medium">
                     {t.table.sku}
                   </th>
+
                   <th className="px-4 py-3 font-medium">
                     {t.table.category}
                   </th>
@@ -425,11 +561,17 @@ export default function ProductManagement() {
                   <th className="px-4 py-3 font-medium">
                     {t.table.sellPrice}
                   </th>
+
                   <th className="px-4 py-3 font-medium">
                     {t.table.stock}
                   </th>
+
                   <th className="px-4 py-3 font-medium">
                     {t.table.status}
+                  </th>
+
+                  <th className="px-4 py-3 font-medium">
+                    {t.actions}
                   </th>
                 </tr>
               </thead>
@@ -503,6 +645,33 @@ export default function ProductManagement() {
                               : t.status.active}
                         </span>
                       </td>
+
+                      {/* Actions */}
+                      <td className="px-4 py-3">
+                        <div className="flex items-center gap-2">
+                          <button
+                            type="button"
+                            onClick={() => handleOpenEdit(product)}
+                            title={t.editProduct}
+                            aria-label={t.editProduct}
+                            className="rounded-lg p-2 text-primary transition hover:bg-primary/10"
+                          >
+                            <Pencil className="h-4 w-4" />
+                          </button>
+
+                          {isMerchant && (
+                            <button
+                              type="button"
+                              onClick={() => setDeletingProduct(product)}
+                              title={t.deleteProduct}
+                              aria-label={t.deleteProduct}
+                              className="rounded-lg p-2 text-destructive transition hover:bg-destructive/10"
+                            >
+                              <Trash2 className="h-4 w-4" />
+                            </button>
+                          )}
+                        </div>
+                      </td>
                     </tr>
                   );
                 })}
@@ -512,13 +681,23 @@ export default function ProductManagement() {
         )}
       </div>
 
-      {/* Add Product Dialog */}
+      {/* Add / Edit Product Dialog */}
       {isProductDialogOpen && (
         <DialogWrapper
-          title={t.addProduct}
-          onClose={() => setIsProductDialogOpen(false)}
+          title={editingProduct ? t.editProduct : t.addProduct}
+          onClose={() => {
+            if (isSubmitting) return;
+
+            setIsProductDialogOpen(false);
+            resetProductForm();
+          }}
         >
-          <form onSubmit={handleCreateProduct} className="space-y-4">
+          <form
+            onSubmit={
+              editingProduct ? handleUpdateProduct : handleCreateProduct
+            }
+            className="space-y-4"
+          >
             <FormField label={t.form.productName}>
               <input
                 required
@@ -556,22 +735,46 @@ export default function ProductManagement() {
               />
             </FormField>
 
-            <div className="grid grid-cols-2 gap-3">
-              <FormField label={t.form.buyPrice}>
-                <input
-                  required
-                  type="number"
-                  min="0"
-                  step="0.01"
-                  value={formData.buyPrice}
-                  onChange={(event) =>
-                    handleProductInputChange("buyPrice", event.target.value)
-                  }
-                  className="form-input"
-                  placeholder="0"
-                />
-              </FormField>
+            {/* Buy Price:
+                Merchant can view and edit.
+                Staff can view only during product creation.
+                Staff cannot view it during editing. */}
+            {(!editingProduct || isMerchant) && (
+              <div className="grid grid-cols-2 gap-3">
+                <FormField label={t.form.buyPrice}>
+                  <input
+                    required
+                    type="number"
+                    min="0"
+                    step="0.01"
+                    value={formData.buyPrice}
+                    onChange={(event) =>
+                      handleProductInputChange("buyPrice", event.target.value)
+                    }
+                    className="form-input"
+                    placeholder="0"
+                  />
+                </FormField>
 
+                <FormField label={t.form.sellPrice}>
+                  <input
+                    required
+                    type="number"
+                    min="0"
+                    step="0.01"
+                    value={formData.sellPrice}
+                    onChange={(event) =>
+                      handleProductInputChange("sellPrice", event.target.value)
+                    }
+                    className="form-input"
+                    placeholder="0"
+                  />
+                </FormField>
+              </div>
+            )}
+
+            {/* Staff edit form: Sell Price only */}
+            {editingProduct && !isMerchant && (
               <FormField label={t.form.sellPrice}>
                 <input
                   required
@@ -586,7 +789,7 @@ export default function ProductManagement() {
                   placeholder="0"
                 />
               </FormField>
-            </div>
+            )}
 
             <div className="grid grid-cols-2 gap-3">
               <FormField label={t.form.stock}>
@@ -638,6 +841,25 @@ export default function ProductManagement() {
               </select>
             </FormField>
 
+            {/* Only Merchant can change product status */}
+            {isMerchant && editingProduct && (
+              <FormField label={t.table.status}>
+                <select
+                  value={formData.isActive ? "active" : "inactive"}
+                  onChange={(event) =>
+                    handleProductInputChange(
+                      "isActive",
+                      event.target.value === "active",
+                    )
+                  }
+                  className="form-input"
+                >
+                  <option value="active">{t.status.active}</option>
+                  <option value="inactive">{t.status.inactive}</option>
+                </select>
+              </FormField>
+            )}
+
             <div className="flex justify-end gap-2 pt-2">
               <button
                 type="button"
@@ -646,7 +868,7 @@ export default function ProductManagement() {
                   setIsProductDialogOpen(false);
                   resetProductForm();
                 }}
-                className="rounded-lg border border-border px-4 py-2 text-sm"
+                className="rounded-lg border border-border px-4 py-2 text-sm disabled:opacity-50"
               >
                 {t.form.cancel}
               </button>
@@ -656,7 +878,13 @@ export default function ProductManagement() {
                 disabled={isSubmitting || categories.length === 0}
                 className="rounded-lg bg-primary px-4 py-2 text-sm font-medium text-primary-foreground disabled:cursor-not-allowed disabled:opacity-50"
               >
-                {isSubmitting ? t.form.saving : t.form.save}
+                {isSubmitting
+                  ? editingProduct
+                    ? t.updating
+                    : t.form.saving
+                  : editingProduct
+                    ? t.update
+                    : t.form.save}
               </button>
             </div>
           </form>
@@ -667,7 +895,10 @@ export default function ProductManagement() {
       {isCategoryDialogOpen && (
         <DialogWrapper
           title={t.addCategory}
-          onClose={() => setIsCategoryDialogOpen(false)}
+          onClose={() => {
+            if (isSubmitting) return;
+            setIsCategoryDialogOpen(false);
+          }}
         >
           <form onSubmit={handleCreateCategory} className="space-y-4">
             <FormField label={t.form.categoryName}>
@@ -696,12 +927,56 @@ export default function ProductManagement() {
                 disabled={isSubmitting}
                 className="rounded-lg bg-primary px-4 py-2 text-sm font-medium text-primary-foreground disabled:opacity-50"
               >
-                {isSubmitting
-                  ? t.form.saving
-                  : t.form.saveCategory}
+                {isSubmitting ? t.form.saving : t.form.saveCategory}
               </button>
             </div>
           </form>
+        </DialogWrapper>
+      )}
+
+      {/* Delete Confirmation Dialog */}
+      {deletingProduct && (
+        <DialogWrapper
+          title={t.deleteConfirmTitle}
+          onClose={() => {
+            if (!isSubmitting) setDeletingProduct(null);
+          }}
+        >
+          <div className="space-y-5">
+            <div className="flex items-start gap-3">
+              <div className="rounded-full bg-destructive/10 p-2 text-destructive">
+                <AlertTriangle className="h-5 w-5" />
+              </div>
+
+              <div>
+                <p className="font-medium">{deletingProduct.name}</p>
+                <p className="mt-1 text-sm text-muted-foreground">
+                  {t.deleteConfirmDescription}
+                </p>
+              </div>
+            </div>
+
+            <div className="flex justify-end gap-2">
+              <button
+                type="button"
+                disabled={isSubmitting}
+                onClick={() => setDeletingProduct(null)}
+                className="rounded-lg border border-border px-4 py-2 text-sm"
+              >
+                {t.form.cancel}
+              </button>
+
+              <button
+                type="button"
+                disabled={isSubmitting}
+                onClick={handleDeleteProduct}
+                className="inline-flex items-center gap-2 rounded-lg bg-destructive px-4 py-2 text-sm font-medium text-white disabled:opacity-50"
+              >
+                <Trash2 className="h-4 w-4" />
+                {isSubmitting ? t.deleting : t.confirmDelete}
+              </button>
+            </div>
+          </div>
         </DialogWrapper>
       )}
     </div>
