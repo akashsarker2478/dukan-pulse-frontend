@@ -620,6 +620,106 @@ export const translations = {
           operationError: "কাজটি সম্পন্ন করা যায়নি। আবার চেষ্টা করুন।",
         },
       },
+      staffOverview: {
+        title: "স্টাফ ড্যাশবোর্ড",
+        welcome: "আপনার কাজের হিসাব",
+        storeDescription: "দোকান",
+        businessOverview: "আপনার কাজের সারসংক্ষেপ",
+
+        states: {
+          loading: "তথ্য লোড হচ্ছে...",
+          loadError: "ড্যাশবোর্ডের তথ্য লোড করা যায়নি।",
+          unknownError: "একটি সমস্যা হয়েছে। আবার চেষ্টা করুন।",
+        },
+
+        today: {
+          title: "আজকের হিসাব",
+          description: "আজ আপনার বিক্রির সারসংক্ষেপ।",
+          sales: "আজকের বিক্রি",
+          salesDescription: "আজ আপনার মোট বিক্রির পরিমাণ",
+          orders: "আজকের অর্ডার",
+          ordersDescription: "আজ আপনার তৈরি করা মোট বিল",
+        },
+
+        monthly: {
+          title: "এই মাসের হিসাব",
+          description: "চলতি মাসে আপনার কাজের সারসংক্ষেপ।",
+          sales: "মাসিক বিক্রি",
+          salesDescription: "এই মাসে আপনার মোট বিক্রি",
+          orders: "মাসিক অর্ডার",
+          ordersDescription: "এই মাসে আপনার তৈরি করা মোট বিল",
+        },
+
+        myOrders: {
+          title: "আপনার সাম্প্রতিক অর্ডার",
+          description: "আপনার তৈরি করা সর্বশেষ ১০টি বিল।",
+          invoice: "ইনভয়েস",
+          customer: "ক্রেতা",
+          amount: "মোট টাকা",
+          due: "বাকি",
+          date: "তারিখ",
+          emptyTitle: "এখনো কোনো অর্ডার নেই",
+          emptyDescription: "আপনার তৈরি করা অর্ডার এখানে দেখা যাবে।",
+        },
+
+        dues: {
+          title: "দোকানের বকেয়া",
+          description: "দোকানের মোট বকেয়া আদায়ের অবস্থা।",
+          total: "মোট বকেয়া",
+          orders: "টি অর্ডার",
+          orderCount: "বকেয়া অর্ডার",
+          orderCountDescription: "যেসব অর্ডারে টাকা বাকি আছে",
+          upcoming: "শিগগির আদায় করতে হবে",
+          upcomingDescription: "টি অর্ডার",
+        },
+
+        lowStock: {
+          title: "কম স্টকের পণ্য",
+          description: "যেসব পণ্যের স্টক কমে এসেছে।",
+          viewAll: "সব পণ্য দেখুন",
+          emptyTitle: "সব পণ্যের স্টক পর্যাপ্ত",
+          emptyDescription: "এই মুহূর্তে কম স্টকের কোনো পণ্য নেই।",
+        },
+      },
+
+      adminOverview: {
+        title: "সুপার অ্যাডমিন ড্যাশবোর্ড",
+        welcome: "DokanPulse প্ল্যাটফর্মের সামগ্রিক অবস্থা দেখুন।",
+        loading: "পরিসংখ্যান লোড হচ্ছে...",
+        error: "পরিসংখ্যান লোড করা যায়নি।",
+        retry: "আবার চেষ্টা করুন",
+
+        merchants: {
+          title: "মার্চেন্ট",
+          total: "মোট মার্চেন্ট",
+          totalDescription: "প্ল্যাটফর্মে নিবন্ধিত মোট মার্চেন্ট",
+          pending: "অনুমোদনের অপেক্ষায়",
+          pendingDescription: "যেসব মার্চেন্টের অনুমোদন বাকি",
+          active: "সক্রিয় মার্চেন্ট",
+          activeDescription: "বর্তমানে সক্রিয় মার্চেন্ট অ্যাকাউন্ট",
+          blocked: "ব্লক করা মার্চেন্ট",
+          blockedDescription: "ব্লক করা মার্চেন্ট অ্যাকাউন্ট",
+        },
+
+        stores: {
+          title: "স্টোর",
+          total: "মোট স্টোর",
+          totalDescription: "প্ল্যাটফর্মে তৈরি হওয়া মোট স্টোর",
+          pending: "অনুমোদনের অপেক্ষায়",
+          pendingDescription: "যেসব স্টোরের অনুমোদন বাকি",
+        },
+
+        quickActions: {
+          title: "দ্রুত কার্যক্রম",
+          merchants: "মার্চেন্ট পরিচালনা",
+          merchantsDescription:
+            "মার্চেন্টদের দেখুন ও Account Status পরিবর্তন করুন।",
+          stores: "স্টোর পরিচালনা",
+          storesDescription:
+            "স্টোর দেখুন এবং প্রতিটি স্টোরের Status পরিবর্তন করুন।",
+          viewAll: "সব দেখুন",
+        },
+      },
     },
   },
 
@@ -1239,6 +1339,105 @@ export const translations = {
           activateSuccess: "Staff account activated successfully.",
           deactivateSuccess: "Staff account deactivated successfully.",
           operationError: "Unable to complete the operation. Please try again.",
+        },
+      },
+      staffOverview: {
+        title: "Staff Dashboard",
+        welcome: "Your Work Overview",
+        storeDescription: "Store",
+        businessOverview: "Your work summary",
+
+        states: {
+          loading: "Loading dashboard...",
+          loadError: "Unable to load dashboard data.",
+          unknownError: "Something went wrong. Please try again.",
+        },
+
+        today: {
+          title: "Today's Overview",
+          description: "Your sales summary for today.",
+          sales: "Today's Sales",
+          salesDescription: "Your total sales today",
+          orders: "Today's Orders",
+          ordersDescription: "Total bills created by you today",
+        },
+
+        monthly: {
+          title: "This Month's Overview",
+          description: "Your work summary for the current month.",
+          sales: "Monthly Sales",
+          salesDescription: "Your total sales this month",
+          orders: "Monthly Orders",
+          ordersDescription: "Total bills created by you this month",
+        },
+
+        myOrders: {
+          title: "Your Recent Orders",
+          description: "Your latest 10 created bills.",
+          invoice: "Invoice",
+          customer: "Customer",
+          amount: "Total Amount",
+          due: "Due",
+          date: "Date",
+          emptyTitle: "No orders yet",
+          emptyDescription: "Orders created by you will appear here.",
+        },
+
+        dues: {
+          title: "Store Due Overview",
+          description: "Current outstanding dues of the store.",
+          total: "Total Due",
+          orders: "orders",
+          orderCount: "Due Orders",
+          orderCountDescription: "Orders with outstanding payments",
+          upcoming: "Due Soon",
+          upcomingDescription: "orders",
+        },
+
+        lowStock: {
+          title: "Low Stock Products",
+          description: "Products that are running low on stock.",
+          viewAll: "View All Products",
+          emptyTitle: "Stock levels are healthy",
+          emptyDescription: "There are no low-stock products right now.",
+        },
+      },
+
+      adminOverview: {
+        title: "Super Admin Dashboard",
+        welcome: "Monitor the overall status of your DokanPulse platform.",
+        loading: "Loading statistics...",
+        error: "Unable to load statistics.",
+        retry: "Try Again",
+
+        merchants: {
+          title: "Merchants",
+          total: "Total Merchants",
+          totalDescription: "Total registered merchants on the platform",
+          pending: "Pending Approval",
+          pendingDescription: "Merchants waiting for approval",
+          active: "Active Merchants",
+          activeDescription: "Currently active merchant accounts",
+          blocked: "Blocked Merchants",
+          blockedDescription: "Merchant accounts that are blocked",
+        },
+
+        stores: {
+          title: "Stores",
+          total: "Total Stores",
+          totalDescription: "Total stores created on the platform",
+          pending: "Pending Approval",
+          pendingDescription: "Stores waiting for approval",
+        },
+
+        quickActions: {
+          title: "Quick Actions",
+          merchants: "Merchant Management",
+          merchantsDescription:
+            "View merchants and manage their account status.",
+          stores: "Store Management",
+          storesDescription: "View stores and update each store's status.",
+          viewAll: "View All",
         },
       },
     },

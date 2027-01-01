@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useEffect, useState } from "react";
@@ -20,11 +19,7 @@ import { useAuthStore } from "@/stores/auth-store";
 import { useLanguageStore } from "@/stores/language-store";
 import { getTranslation } from "@/dictionaries/translations";
 
-import type {
-  Staff,
-  StaffListApiResponse,
-  StaffStatus,
-} from "@/types/staff";
+import type { Staff, StaffListApiResponse, StaffStatus } from "@/types/staff";
 
 import SummaryCard from "@/components/dashboard/shared/summary-card";
 import StaffFormDialog from "@/components/dashboard/merchant/staff-form-dialog";
@@ -64,13 +59,9 @@ type StatusApiResponse = {
 };
 
 export default function StaffManagement() {
-  const selectedStore = useAuthStore(
-    (state) => state.selectedStore,
-  );
+  const selectedStore = useAuthStore((state) => state.selectedStore);
 
-  const language = useLanguageStore(
-    (state) => state.language,
-  );
+  const language = useLanguageStore((state) => state.language);
 
   const content = getTranslation(language).dashboard.staffManagement;
   const locale = language === "bn" ? "bn-BD" : "en-BD";
@@ -82,8 +73,7 @@ export default function StaffManagement() {
   const [retryCount, setRetryCount] = useState(0);
   const [isAddDialogOpen, setIsAddDialogOpen] = useState(false);
 
-  const [updatingStaffId, setUpdatingStaffId] =
-    useState<string | null>(null);
+  const [updatingStaffId, setUpdatingStaffId] = useState<string | null>(null);
 
   const [actionError, setActionError] = useState<string | null>(null);
 
@@ -102,18 +92,14 @@ export default function StaffManagement() {
 
     async function fetchStaff() {
       try {
-        const response = await fetch(
-          `/api/stores/${currentStoreId}/staff`,
-          {
-            method: "GET",
-            credentials: "include",
-            cache: "no-store",
-            signal: controller.signal,
-          },
-        );
+        const response = await fetch(`/api/stores/${currentStoreId}/staff`, {
+          method: "GET",
+          credentials: "include",
+          cache: "no-store",
+          signal: controller.signal,
+        });
 
-        const result: StaffListApiResponse =
-          await response.json();
+        const result: StaffListApiResponse = await response.json();
 
         if (!response.ok || !result.success) {
           throw new Error(result.message || content.error);
@@ -128,10 +114,7 @@ export default function StaffManagement() {
           });
         }
       } catch (err) {
-        if (
-          err instanceof Error &&
-          err.name === "AbortError"
-        ) {
+        if (err instanceof Error && err.name === "AbortError") {
           return;
         }
 
@@ -140,10 +123,7 @@ export default function StaffManagement() {
             storeId: currentStoreId,
             retryCount,
             status: "error",
-            error:
-              err instanceof Error
-                ? err.message
-                : content.error,
+            error: err instanceof Error ? err.message : content.error,
           });
         }
       }
@@ -162,17 +142,16 @@ export default function StaffManagement() {
       ? staffFetchState
       : null;
 
-  const isLoading =
-    Boolean(storeId) && currentFetchState === null;
+  const isLoading = Boolean(storeId) && currentFetchState === null;
 
   const error =
     currentFetchState?.status === "error"
-      ? currentFetchState.error ?? content.error
+      ? (currentFetchState.error ?? content.error)
       : null;
 
   const staff =
     currentFetchState?.status === "success"
-      ? currentFetchState.data ?? []
+      ? (currentFetchState.data ?? [])
       : [];
 
   // Staff statistics.
@@ -201,10 +180,7 @@ export default function StaffManagement() {
   };
 
   // Open status confirmation dialog.
-  const openStatusConfirmation = (
-    member: Staff,
-    newStatus: StaffStatus,
-  ) => {
+  const openStatusConfirmation = (member: Staff, newStatus: StaffStatus) => {
     setSelectedStaff({ member, newStatus });
   };
 
@@ -238,9 +214,7 @@ export default function StaffManagement() {
       const result: StatusApiResponse = await response.json();
 
       if (!response.ok || !result.success) {
-        throw new Error(
-          result.message || content.messages.operationError,
-        );
+        throw new Error(result.message || content.messages.operationError);
       }
 
       toast.success(
@@ -253,9 +227,7 @@ export default function StaffManagement() {
       reloadStaff();
     } catch (err) {
       const message =
-        err instanceof Error
-          ? err.message
-          : content.messages.operationError;
+        err instanceof Error ? err.message : content.messages.operationError;
 
       setActionError(message);
       toast.error(message);
@@ -273,29 +245,20 @@ export default function StaffManagement() {
             {content.title}
           </h1>
 
-          <p className="text-sm text-muted-foreground">
-            {content.description}
-          </p>
+          <p className="text-sm text-muted-foreground">{content.description}</p>
         </div>
 
         <div className="flex flex-col gap-2 sm:flex-row">
           <Button
             variant="outline"
             onClick={reloadStaff}
-            disabled={
-              isLoading ||
-              !storeId ||
-              updatingStaffId !== null
-            }
+            disabled={isLoading || !storeId || updatingStaffId !== null}
           >
             <RefreshCw className="mr-2 size-4" />
             {content.retry}
           </Button>
 
-          <Button
-            onClick={() => setIsAddDialogOpen(true)}
-            disabled={!storeId}
-          >
+          <Button onClick={() => setIsAddDialogOpen(true)} disabled={!storeId}>
             <UserPlus className="mr-2 size-4" />
             {content.addStaff}
           </Button>
@@ -337,9 +300,7 @@ export default function StaffManagement() {
           </AlertDialogHeader>
 
           <AlertDialogFooter>
-            <AlertDialogCancel
-              disabled={updatingStaffId !== null}
-            >
+            <AlertDialogCancel disabled={updatingStaffId !== null}>
               {content.confirmation.cancel}
             </AlertDialogCancel>
 
@@ -375,9 +336,7 @@ export default function StaffManagement() {
             {content.guide.title}
           </CardTitle>
 
-          <CardDescription>
-            {content.guide.description}
-          </CardDescription>
+          <CardDescription>{content.guide.description}</CardDescription>
         </CardHeader>
 
         <CardContent className="space-y-2 text-sm text-muted-foreground">
@@ -425,9 +384,7 @@ export default function StaffManagement() {
         <CardHeader>
           <CardTitle>{content.staffList}</CardTitle>
 
-          <CardDescription>
-            {content.staffListDescription}
-          </CardDescription>
+          <CardDescription>{content.staffListDescription}</CardDescription>
         </CardHeader>
 
         <CardContent>
@@ -446,9 +403,7 @@ export default function StaffManagement() {
             <div className="flex min-h-48 flex-col items-center justify-center gap-3 text-center">
               <RefreshCw className="size-7 animate-spin text-primary" />
 
-              <p className="text-sm text-muted-foreground">
-                {content.loading}
-              </p>
+              <p className="text-sm text-muted-foreground">{content.loading}</p>
             </div>
           ) : error ? (
             /* Error State */
@@ -457,15 +412,9 @@ export default function StaffManagement() {
                 <RefreshCw className="size-5 text-destructive" />
               </div>
 
-              <p className="text-sm text-destructive">
-                {error}
-              </p>
+              <p className="text-sm text-destructive">{error}</p>
 
-              <Button
-                variant="outline"
-                size="sm"
-                onClick={reloadStaff}
-              >
+              <Button variant="outline" size="sm" onClick={reloadStaff}>
                 <RefreshCw className="mr-2 size-4" />
                 {content.retry}
               </Button>
@@ -477,9 +426,7 @@ export default function StaffManagement() {
                 <Users className="size-7 text-primary" />
               </div>
 
-              <h3 className="text-base font-semibold">
-                {content.empty.title}
-              </h3>
+              <h3 className="text-base font-semibold">{content.empty.title}</h3>
 
               <p className="max-w-md text-sm text-muted-foreground">
                 {content.empty.description}
@@ -495,134 +442,228 @@ export default function StaffManagement() {
             </div>
           ) : (
             /* Staff Table */
-            <div className="overflow-x-auto">
-              <table className="w-full min-w-[850px] text-sm">
-                <thead>
-                  <tr className="border-b text-left text-muted-foreground">
-                    <th className="px-4 py-3 font-medium">
-                      {content.table.name}
-                    </th>
+            <div>
+              {/* Mobile and Tablet: Staff Cards */}
+              <div className="grid gap-3 lg:hidden">
+                {staff.map((member) => {
+                  const isActive = member.status === "ACTIVE";
+                  const isUpdating = updatingStaffId === member.id;
 
-                    <th className="px-4 py-3 font-medium">
-                      {content.table.email}
-                    </th>
+                  return (
+                    <div
+                      key={member.id}
+                      className="rounded-xl border bg-card p-4 shadow-sm transition-colors hover:bg-muted/20"
+                    >
+                      {/* Staff Name and Status */}
+                      <div className="flex items-start justify-between gap-3">
+                        <div className="flex min-w-0 items-center gap-3">
+                          <div className="flex size-11 shrink-0 items-center justify-center rounded-full bg-primary/10 text-base font-semibold text-primary">
+                            {member.name.charAt(0).toUpperCase()}
+                          </div>
 
-                    <th className="px-4 py-3 font-medium">
-                      {content.table.phone}
-                    </th>
-
-                    <th className="px-4 py-3 font-medium">
-                      {content.table.status}
-                    </th>
-
-                    <th className="px-4 py-3 font-medium">
-                      {content.table.joined}
-                    </th>
-
-                    <th className="px-4 py-3 text-right font-medium">
-                      {content.table.actions}
-                    </th>
-                  </tr>
-                </thead>
-
-                <tbody>
-                  {staff.map((member) => {
-                    const isActive = member.status === "ACTIVE";
-                    const isUpdating = updatingStaffId === member.id;
-
-                    return (
-                      <tr
-                        key={member.id}
-                        className="border-b last:border-0 transition-colors hover:bg-muted/40"
-                      >
-                        {/* Name */}
-                        <td className="px-4 py-4">
-                          <div className="flex items-center gap-3">
-                            <div className="flex size-9 shrink-0 items-center justify-center rounded-full bg-primary/10 font-semibold text-primary">
-                              {member.name.charAt(0).toUpperCase()}
-                            </div>
-
-                            <span className="font-medium">
+                          <div className="min-w-0 space-y-1">
+                            <h3 className="truncate text-sm font-semibold">
                               {member.name}
-                            </span>
+                            </h3>
+
+                            <p className="text-xs text-muted-foreground">
+                              {formatDate(member.createdAt)}
+                            </p>
                           </div>
-                        </td>
+                        </div>
 
-                        {/* Email */}
-                        <td className="px-4 py-4">
-                          <div className="flex items-center gap-2 text-muted-foreground">
-                            <Mail className="size-4 shrink-0" />
-                            {member.email}
-                          </div>
-                        </td>
+                        {isActive ? (
+                          <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-emerald-500/10 px-2.5 py-1 text-xs font-medium text-emerald-600 dark:text-emerald-400">
+                            <span className="size-1.5 rounded-full bg-emerald-500" />
+                            {content.status.active}
+                          </span>
+                        ) : (
+                          <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-amber-500/10 px-2.5 py-1 text-xs font-medium text-amber-600 dark:text-amber-400">
+                            <span className="size-1.5 rounded-full bg-amber-500" />
+                            {content.status.blocked}
+                          </span>
+                        )}
+                      </div>
 
-                        {/* Phone */}
-                        <td className="px-4 py-4">
-                          <div className="flex items-center gap-2 text-muted-foreground">
-                            <Phone className="size-4 shrink-0" />
-                            {member.phone}
-                          </div>
-                        </td>
+                      {/* Staff Information */}
+                      <div className="mt-4 space-y-3 border-t pt-3">
+                        <div className="flex min-w-0 items-center gap-2.5 text-sm text-muted-foreground">
+                          <Mail className="size-4 shrink-0" />
+                          <span className="break-all">{member.email}</span>
+                        </div>
 
-                        {/* Status */}
-                        <td className="px-4 py-4">
-                          {isActive ? (
-                            <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/10 px-2.5 py-1 text-xs font-medium text-emerald-600 dark:text-emerald-400">
-                              <span className="size-1.5 rounded-full bg-emerald-500" />
-                              {content.status.active}
-                            </span>
-                          ) : (
-                            <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-500/10 px-2.5 py-1 text-xs font-medium text-amber-600 dark:text-amber-400">
-                              <span className="size-1.5 rounded-full bg-amber-500" />
-                              {content.status.blocked}
-                            </span>
-                          )}
-                        </td>
+                        <div className="flex items-center gap-2.5 text-sm text-muted-foreground">
+                          <Phone className="size-4 shrink-0" />
+                          <span>{member.phone}</span>
+                        </div>
 
-                        {/* Joining Date */}
-                        <td className="px-4 py-4">
-                          <div className="flex items-center gap-2 text-muted-foreground">
-                            <CalendarDays className="size-4 shrink-0" />
+                        <div className="flex items-center gap-2.5 text-sm text-muted-foreground">
+                          <CalendarDays className="size-4 shrink-0" />
+                          <span>
+                            {content.table.joined}:{" "}
                             {formatDate(member.createdAt)}
-                          </div>
-                        </td>
+                          </span>
+                        </div>
+                      </div>
 
-                        {/* Actions */}
-                        <td className="px-4 py-4 text-right">
-                          <Button
-                            size="sm"
-                            variant="outline"
-                            disabled={updatingStaffId !== null}
-                            onClick={() =>
-                              openStatusConfirmation(
-                                member,
-                                isActive ? "BLOCKED" : "ACTIVE",
-                              )
-                            }
-                            className={
-                              isActive
-                                ? "border-destructive/30 text-destructive hover:bg-destructive/10 hover:text-destructive"
-                                : "border-emerald-500/30 text-emerald-600 hover:bg-emerald-500/10 hover:text-emerald-600 dark:text-emerald-400"
-                            }
-                          >
-                            {isUpdating ? (
-                              <Loader2 className="mr-2 size-4 animate-spin" />
+                      {/* Status Action */}
+                      <div className="mt-4 border-t pt-3">
+                        <Button
+                          size="sm"
+                          variant="outline"
+                          className={`w-full ${
+                            isActive
+                              ? "border-destructive/30 text-destructive hover:bg-destructive/10 hover:text-destructive"
+                              : "border-emerald-500/30 text-emerald-600 hover:bg-emerald-500/10 hover:text-emerald-600 dark:text-emerald-400"
+                          }`}
+                          disabled={updatingStaffId !== null}
+                          onClick={() =>
+                            openStatusConfirmation(
+                              member,
+                              isActive ? "BLOCKED" : "ACTIVE",
+                            )
+                          }
+                        >
+                          {isUpdating ? (
+                            <Loader2 className="mr-2 size-4 animate-spin" />
+                          ) : (
+                            <Power className="mr-2 size-4" />
+                          )}
+
+                          {isUpdating
+                            ? content.form.submitting
+                            : isActive
+                              ? content.actions.deactivate
+                              : content.actions.activate}
+                        </Button>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+
+              {/* Desktop: Existing Staff Table */}
+              <div className="hidden overflow-x-auto lg:block">
+                <table className="w-full min-w-[850px] text-sm">
+                  <thead>
+                    <tr className="border-b text-left text-muted-foreground">
+                      <th className="px-4 py-3 font-medium">
+                        {content.table.name}
+                      </th>
+
+                      <th className="px-4 py-3 font-medium">
+                        {content.table.email}
+                      </th>
+
+                      <th className="px-4 py-3 font-medium">
+                        {content.table.phone}
+                      </th>
+
+                      <th className="px-4 py-3 font-medium">
+                        {content.table.status}
+                      </th>
+
+                      <th className="px-4 py-3 font-medium">
+                        {content.table.joined}
+                      </th>
+
+                      <th className="px-4 py-3 text-right font-medium">
+                        {content.table.actions}
+                      </th>
+                    </tr>
+                  </thead>
+
+                  <tbody>
+                    {staff.map((member) => {
+                      const isActive = member.status === "ACTIVE";
+                      const isUpdating = updatingStaffId === member.id;
+
+                      return (
+                        <tr
+                          key={member.id}
+                          className="border-b last:border-0 transition-colors hover:bg-muted/40"
+                        >
+                          <td className="px-4 py-4">
+                            <div className="flex items-center gap-3">
+                              <div className="flex size-9 shrink-0 items-center justify-center rounded-full bg-primary/10 font-semibold text-primary">
+                                {member.name.charAt(0).toUpperCase()}
+                              </div>
+
+                              <span className="font-medium">{member.name}</span>
+                            </div>
+                          </td>
+
+                          <td className="px-4 py-4">
+                            <div className="flex items-center gap-2 text-muted-foreground">
+                              <Mail className="size-4 shrink-0" />
+                              {member.email}
+                            </div>
+                          </td>
+
+                          <td className="px-4 py-4">
+                            <div className="flex items-center gap-2 text-muted-foreground">
+                              <Phone className="size-4 shrink-0" />
+                              {member.phone}
+                            </div>
+                          </td>
+
+                          <td className="px-4 py-4">
+                            {isActive ? (
+                              <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/10 px-2.5 py-1 text-xs font-medium text-emerald-600 dark:text-emerald-400">
+                                <span className="size-1.5 rounded-full bg-emerald-500" />
+                                {content.status.active}
+                              </span>
                             ) : (
-                              <Power className="mr-2 size-4" />
+                              <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-500/10 px-2.5 py-1 text-xs font-medium text-amber-600 dark:text-amber-400">
+                                <span className="size-1.5 rounded-full bg-amber-500" />
+                                {content.status.blocked}
+                              </span>
                             )}
+                          </td>
 
-                            {isUpdating
-                              ? content.form.submitting
-                              : isActive
-                                ? content.actions.deactivate
-                                : content.actions.activate}
-                          </Button>
-                        </td>
-                      </tr>
-                    );
-                  })}
-                </tbody>
-              </table>
+                          <td className="px-4 py-4">
+                            <div className="flex items-center gap-2 text-muted-foreground">
+                              <CalendarDays className="size-4 shrink-0" />
+                              {formatDate(member.createdAt)}
+                            </div>
+                          </td>
+
+                          <td className="px-4 py-4 text-right">
+                            <Button
+                              size="sm"
+                              variant="outline"
+                              disabled={updatingStaffId !== null}
+                              onClick={() =>
+                                openStatusConfirmation(
+                                  member,
+                                  isActive ? "BLOCKED" : "ACTIVE",
+                                )
+                              }
+                              className={
+                                isActive
+                                  ? "border-destructive/30 text-destructive hover:bg-destructive/10 hover:text-destructive"
+                                  : "border-emerald-500/30 text-emerald-600 hover:bg-emerald-500/10 hover:text-emerald-600 dark:text-emerald-400"
+                              }
+                            >
+                              {isUpdating ? (
+                                <Loader2 className="mr-2 size-4 animate-spin" />
+                              ) : (
+                                <Power className="mr-2 size-4" />
+                              )}
+
+                              {isUpdating
+                                ? content.form.submitting
+                                : isActive
+                                  ? content.actions.deactivate
+                                  : content.actions.activate}
+                            </Button>
+                          </td>
+                        </tr>
+                      );
+                    })}
+                  </tbody>
+                </table>
+              </div>
             </div>
           )}
         </CardContent>

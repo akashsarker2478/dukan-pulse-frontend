@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useState } from "react";
@@ -11,12 +10,9 @@ import { useAuthStore } from "@/stores/auth-store";
 import { useLanguageStore } from "@/stores/language-store";
 import { getTranslation } from "@/dictionaries/translations";
 
-const primaryLabels = [
-  "overview",
-  "newSale",
-  "products",
-  "orders",
-] as const;
+const primaryLabels = ["overview", "newSale", "products", "orders"] as const;
+
+const adminPrimaryLabels = ["overview", "merchants", "stores"] as const;
 
 export default function MobileBottomNavigation() {
   const pathname = usePathname();
@@ -31,10 +27,14 @@ export default function MobileBottomNavigation() {
   const t = getTranslation(language);
   const navigation = dashboardNavigation[user.role];
 
+  const isSuperAdmin = user.role === "SUPER_ADMIN";
+
   const primaryItems = navigation.filter((item) =>
-    primaryLabels.includes(
-      item.label as (typeof primaryLabels)[number],
-    ),
+    isSuperAdmin
+      ? adminPrimaryLabels.includes(
+          item.label as (typeof adminPrimaryLabels)[number],
+        )
+      : primaryLabels.includes(item.label as (typeof primaryLabels)[number]),
   );
 
   const moreItems = navigation.filter(
@@ -48,7 +48,6 @@ export default function MobileBottomNavigation() {
 
   return (
     <>
-      {/* More Menu Overlay */}
       {isMoreOpen && (
         <button
           type="button"
@@ -58,7 +57,6 @@ export default function MobileBottomNavigation() {
         />
       )}
 
-      {/* More Menu */}
       {isMoreOpen && (
         <div className="fixed bottom-[76px] left-3 right-3 z-50 rounded-2xl border border-border bg-card p-4 shadow-2xl lg:hidden">
           <div className="mb-3 flex items-center justify-between">
@@ -111,9 +109,12 @@ export default function MobileBottomNavigation() {
         </div>
       )}
 
-      {/* Bottom Navigation */}
       <nav className="fixed inset-x-0 bottom-0 z-30 border-t border-border bg-background/95 pb-[env(safe-area-inset-bottom)] shadow-[0_-4px_20px_rgba(0,0,0,0.06)] backdrop-blur-xl lg:hidden">
-        <div className="grid min-h-[64px] grid-cols-5 items-center px-1">
+        <div
+          className={`grid min-h-[64px] items-center px-1 ${
+            isSuperAdmin ? "grid-cols-4" : "grid-cols-5"
+          }`}
+        >
           {primaryItems.map((item) => {
             const Icon = item.icon;
             const active = isActive(item.href);
